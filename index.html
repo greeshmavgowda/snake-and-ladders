@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snake and Ladders</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 20px;
+  }
+
+  #board {
+    width: 400px;
+    height: 400px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    border: 3px solid #333;
+  }
+
+  .cell {
+    border: 1px solid #ccc;
+    font-size: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .player {
+    width: 15px;
+    height: 15px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 2px;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  #status {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🐍 Snake and Ladders 🪜</h1>
+
+<div id="board"></div>
+
+<button onclick="rollDice()">🎲 Roll Dice</button>
+
+<div id="status">Click Roll Dice to start</div>
+
+<script>
+  const board = document.getElementById("board");
+  const status = document.getElementById("status");
+
+  let position = 1;
+
+  const snakesAndLadders = {
+    16: 6,
+    47: 26,
+    49: 11,
+    56: 53,
+    62: 19,
+    64: 60,
+    87: 24,
+    93: 73,
+    95: 75,
+    98: 78,
+    2: 38,
+    7: 14,
+    8: 31,
+    15: 26,
+    21: 42,
+    28: 84,
+    36: 44,
+    51: 67,
+    71: 91,
+    78: 98
+  };
+
+  // Create board
+  for (let i = 100; i >= 1; i--) {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    cell.id = "cell-" + i;
+    cell.innerText = i;
+    board.appendChild(cell);
+  }
+
+  function drawPlayer() {
+    document.querySelectorAll(".player").forEach(p => p.remove());
+    const player = document.createElement("div");
+    player.className = "player";
+    document.getElementById("cell-" + position).appendChild(player);
+  }
+
+  drawPlayer();
+
+  function rollDice() {
+    let dice = Math.floor(Math.random() * 6) + 1;
+    status.innerText = "Dice rolled: " + dice;
+
+    if (position + dice <= 100) {
+      position += dice;
+    }
+
+    if (snakesAndLadders[position]) {
+      let newPos = snakesAndLadders[position];
+      if (newPos < position) {
+        status.innerText += " 🐍 Snake! Down to " + newPos;
+      } else {
+        status.innerText += " 🪜 Ladder! Up to " + newPos;
+      }
+      position = newPos;
+    }
+
+    drawPlayer();
+
+    if (position === 100) {
+      status.innerText = "🎉 You won the game!";
+    }
+  }
+</script>
+
+</body>
+</html>
